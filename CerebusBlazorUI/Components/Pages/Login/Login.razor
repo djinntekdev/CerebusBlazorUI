@@ -131,7 +131,7 @@
             UserSession SessionData = new UserSession(user);
             SessionData.SessionStartTime = DateTime.UtcNow;
             SessionData.LastActivity = DateTime.UtcNow;
-            SessionData.SessionExpiration = DateTime.UtcNow.AddMinutes(30d);
+            SessionData.SessionExpiration = DateTime.UtcNow.AddMinutes(Double.Parse(Configuration["AppSettings:Session:Countdown"]));
             SessionData.IsSessionActive = true;
             SessionData.CanExtend = true;
 

@@ -1,0 +1,70 @@
+﻿@using CerebusBlazorUI.Classes.Session
+@using System.Threading
+@inject IDialogService DialogService
+
+@* Remove comment below to show test button for dialog *@     
+<FluentButton Appearance="Appearance.Accent" BackgroundColor="Green" OnClick="@ShowSessionExpirationMessageBoxAsync">Yes</FluentButton>
+
+ 
+@code {
+
+    private Timer? _timer;
+
+    protected override void OnInitialized()
+    {
+        // Create a timer that fires once after 5 seconds
+        _timer = new Timer(_ =>
+        {
+            //message = $"Timer fired at {DateTime.Now:T}";
+            //TODO: Load and Display Session Expiration Dialog Window
+            InvokeAsync(StateHasChanged); // Update UI from timer thread
+            _timer?.Dispose(); // Ensure it runs only once
+        }, null, TimeSpan.FromMinutes(5), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
+    }
+
+    public async Task ShowSessionExpirationMessageBoxAsync()
+    {
+
+        IDialogReference? dialog;
+        DialogResult? messageBoxResult;
+        bool canceled;
+        SessionDialogData data = new SessionDialogData();
+        // var data2 = data with { Id = 1 };
+
+
+        //TODO: Make dialog box that prompts user to end or extend session, while showing a countdown timer
+        DialogParameters parameters = new()
+        {
+            Title = $"Session Expiration Warning",
+            //TitleTypo = Typography.H2,
+            PrimaryAction = "Extend",
+            PrimaryActionEnabled = true,
+            SecondaryAction = "End",
+            SecondaryActionEnabled = true,
+            Width = "500px",
+            TrapFocus = true,
+            Modal = false,
+            PreventScroll = true
+        };
+
+        // dialog = await DialogService.ShowDialogAsync<SessionExpirationDialog>(parameters);
+        dialog = await DialogService.ShowDialogAsync<SessionExpirationDialog>(data, parameters);
+
+        DialogResult? result = await dialog.Result;
+        
+   //      if (result.Data is not null)
+   //      {
+   //          SimplePerson? simplePerson = result.Data as SimplePerson;
+   //          DemoLogger.WriteLine($"Dialog closed by {simplePerson?.Firstname} {simplePerson?.Lastname} ({simplePerson?.Age}) - Canceled: {result.Cancelled}");
+   //      }
+   //      else
+   //      {
+            
+   //      }
+
+   //      var result = await dialog.Result;
+   //      canceled = result.Cancelled;
+    }
+
+
+}

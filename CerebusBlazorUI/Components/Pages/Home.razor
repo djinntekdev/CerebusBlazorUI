@@ -1,6 +1,10 @@
 ﻿@page "/"
+@using CerebusBlazorUI.Components.Pages.Login
 @using CerebusBlazorUI.Utilities.Entity
+@using CerebusBlazorUI.Classes.User
 @inject CerebusContext context
+@inject ProtectedSessionStorage Storage
+@inject NavigationManager Navigator
 
 <PageTitle>Home</PageTitle>
 
@@ -8,11 +12,38 @@
 
 Welcome to your new Fluent Blazor app.
 
+<SessionHandler />
+
 @code{
+    UserSession? sessionData;
+    bool isLoaded;
 
     // override async Task SetParametersAsync(ParameterView parameters)
     //{
-        //await context.Database.EnsureCreatedAsync();
+    //await context.Database.EnsureCreatedAsync();
     //}
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var result = await Storage.GetAsync<UserSession>("session");
+
+            if (result.Success)
+            {
+                sessionData = result.Value;
+
+                //TODO: make class with callback method to handle (pending) session expiration
+                //timer = new Timer(null, null, 1000 * 60 * 15, -1);
+            }
+            else
+            {
+                Navigator.NavigateTo($"/Login");
+            }
+
+            isLoaded = true;
+            StateHasChanged(); // Refresh UI
+        }
+    }
 
 }

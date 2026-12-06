@@ -44,8 +44,11 @@ builder.Services.AddFluentUIComponents();
 
 //builder.Services.AddHttpContextAccessor();
 
+var connectionString = builder.Configuration.GetConnectionString("CerebusCxStringDev")
+    ?? throw new InvalidOperationException("Connection string 'CerebusCxStringDev' not found.");
+
 builder.Services.AddDbContext<CerebusContext>(options =>
-    options.UseMySQL("Server=localhost; User ID=bobreed; Password=!#AdminPwd10; Database=cerebus"));
+    options.UseMySQL(connectionString));
 //builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 var app = builder.Build();
 

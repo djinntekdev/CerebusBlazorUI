@@ -63,6 +63,14 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xMb2dpblxRdWlja1Jlc2V0UGFzc3dvcmQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/Bob/source/repos/djinntekdev/CerebusBlazorUI/CerebusBlazorUI/Components/Pages/Login/SessionExpirationDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xMb2dpblxTZXNzaW9uRXhwaXJhdGlvbkRpYWxvZy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Bob/source/repos/djinntekdev/CerebusBlazorUI/CerebusBlazorUI/Components/Pages/Login/SessionHandler.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xMb2dpblxTZXNzaW9uSGFuZGxlci5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/Bob/source/repos/djinntekdev/CerebusBlazorUI/CerebusBlazorUI/Components/Pages/Users/UserDetail.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xVc2Vyc1xVc2VyRGV0YWlsLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
@@ -81,6 +89,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/Bob/source/repos/djinntekdev/CerebusBlazorUI/CerebusBlazorUI/Components/Pages/Weather.razor]
 build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xXZWF0aGVyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Bob/source/repos/djinntekdev/CerebusBlazorUI/CerebusBlazorUI/Components/Pages/WorkOrder/WorkOrderSearch.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29tcG9uZW50c1xQYWdlc1xXb3JrT3JkZXJcV29ya09yZGVyU2VhcmNoLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/Bob/source/repos/djinntekdev/CerebusBlazorUI/CerebusBlazorUI/Components/Routes.razor]

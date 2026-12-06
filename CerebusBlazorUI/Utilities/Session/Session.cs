@@ -2,6 +2,8 @@
 using CerebusBlazorUI.Utilities.Entity;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Server.ProtectedBrowserStorage;
+using Microsoft.FluentUI.AspNetCore.Components;
+using Microsoft.Extensions.Configuration;
 
 namespace CerebusBlazorUI.Utilities.Session
 {
@@ -15,6 +17,9 @@ namespace CerebusBlazorUI.Utilities.Session
 
         [Inject]
         private static ApplicationAccessTokenManager? TokenManager { get; set; }
+
+        [Inject]
+        private static IConfiguration? Configuration { get; set; }
 
         #region Properties
 
@@ -38,7 +43,8 @@ namespace CerebusBlazorUI.Utilities.Session
                 UserSession SessionData = new UserSession(user);
                 SessionData.SessionStartTime = DateTime.UtcNow;
                 SessionData.LastActivity = DateTime.UtcNow;
-                SessionData.SessionExpiration = DateTime.UtcNow.AddMinutes(30d);
+                //SessionData.SessionExpiration = DateTime.UtcNow.AddMinutes(30d);
+                SessionData.SessionExpiration = DateTime.UtcNow.AddMinutes(Double.Parse(Configuration["AppSettings:Session:Countdown"])); //  Configuration["Logging:LogLevel:Default"];
                 SessionData.IsSessionActive = true;
                 SessionData.CanExtend = true;
 
@@ -115,6 +121,25 @@ namespace CerebusBlazorUI.Utilities.Session
 
             return data.Value;
         }
+
+        //public static async Task ShowSessionExpirationMessageBoxAsync()
+        //{
+        //    var dialog = await DialogService.ShowMessageBoxAsync(new DialogParameters<MessageBoxContent>()
+        //    {
+        //        Content = new()
+        //        {
+        //            Title = "My title",
+        //            MarkupMessage = new MarkupString("My <strong>customized</strong> message"),
+        //            Icon = new Icons.Regular.Size24.Games(),
+        //            IconColor = Color.Success,
+        //        },
+        //        PrimaryAction = "Plus",
+        //        SecondaryAction = "Minus",
+        //        Width = "300px",
+        //    });
+        //    var result = await dialog.Result;
+        //    canceled = result.Cancelled;
+        //}
 
         //public List<UserRole> GetCurrentUserRoles()
         //{

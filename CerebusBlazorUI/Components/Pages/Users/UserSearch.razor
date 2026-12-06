@@ -3,10 +3,12 @@
 @using CerebusBlazorUI.Classes.User
 @using CerebusBlazorUI.Utilities.Entity
 @using Microsoft.VisualBasic
+@using System.Threading
 @inject CerebusContext context
 @inject NavigationManager Navigator
 @inject IDialogService DialogService
 @inject ProtectedSessionStorage Storage
+@implements IDisposable
 
 
 <h3>UserSearch</h3>
@@ -115,7 +117,8 @@
     DateTime? hireDateEnd;
     IQueryable<User> Users = new List<User>().AsQueryable();
     PaginationState pagination = new PaginationState() { ItemsPerPage = 5 };
-    UserSession? sessionData; 
+    UserSession? sessionData;
+    Timer? timer;
 
     void ViewRecord(User u) 
     {
@@ -218,6 +221,13 @@
             if (result.Success)
             {
                 sessionData = result.Value;
+
+                //TODO: make class with callback method to handle (pending) session expiration
+                //timer = new Timer(null, null, 1000 * 60 * 15, -1);
+            }
+            else
+            {
+                Navigator.NavigateTo($"/Login");
             }
 
             isLoaded = true;
@@ -244,4 +254,12 @@
         }
     }
 
+    public void Dispose()
+    {
+        if (timer is not null)
+        {
+            //timer.
+            timer.Dispose();
+        }
+    }
 }

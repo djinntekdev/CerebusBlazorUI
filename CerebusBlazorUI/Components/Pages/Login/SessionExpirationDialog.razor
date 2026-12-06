@@ -1,0 +1,25 @@
+﻿@using CerebusBlazorUI.Classes.Session
+@implements IDialogContentComponent<SessionDialogData>
+
+@* <h3>SessionExpirationDialog</h3> *@
+
+<FluentLabel Typo="Typography.Body">The session will expire and you will be logged out in 7 seconds.</FluentLabel>
+<br />
+<FluentLabel Typo="Typography.Body">Would you like to extend this session?</FluentLabel>
+<br />
+<div>
+    <FluentButton Appearance="Appearance.Accent" style="background-color: #005500; color: white;">Yes</FluentButton>
+    <FluentButton Appearance="Appearance.Accent" style="background-color: #FF0000; color: white;">No</FluentButton>
+</div>
+
+@code {
+    [Parameter]
+    public SessionDialogData Content { get; set; } = default!;
+
+    [CascadingParameter]
+    public FluentDialog? Dialog { get; set; }
+    
+    private Timer? _timer;
+
+
+}

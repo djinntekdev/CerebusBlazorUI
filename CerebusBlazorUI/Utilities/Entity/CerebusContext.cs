@@ -2,6 +2,8 @@ using CerebusBlazorUI.Classes.Places;
 using CerebusBlazorUI.Classes.User;
 using Microsoft.EntityFrameworkCore;
 using System;
+using System.Configuration;
+using Microsoft.Extensions.Configuration;
 using System.Reflection.Metadata;
 
 namespace CerebusBlazorUI.Utilities.Entity;
@@ -19,7 +21,7 @@ public class CerebusContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-      optionsBuilder.UseMySQL("Server=localhost; User ID=bobreed; Password=!#AdminPwd10; Database=cerebus");
+      //optionsBuilder.UseMySQL(Configuration["ConnectionStrings:"]);
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
