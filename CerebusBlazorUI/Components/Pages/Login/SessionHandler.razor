@@ -3,6 +3,7 @@
 @inject IDialogService DialogService
 @inject ProtectedSessionStorage Storage
 @inject NavigationManager Navigator
+@inject IConfiguration Config
 
 @* Remove comment below to show test button for dialog *@     
 @* <FluentButton Appearance="Appearance.Accent" BackgroundColor="Green" OnClick="@ShowSessionExpirationMessageBoxAsync">Yes</FluentButton>
@@ -11,6 +12,8 @@
 @code {
 
     private Timer? _timer;
+
+
 
     protected override void OnInitialized()
     {
@@ -32,19 +35,20 @@
         {
             willExtendSession = await ShowSessionExpirationMessageBoxAsync();
             await InvokeAsync(StateHasChanged); // Update UI from timer thread
-            _timer?.Dispose(); // Ensure it runs only once
+            //_timer?.Dispose(); // Ensure it runs only once
 
             if (willExtendSession)
             {
-
+                _timer.Change(TimeSpan.FromMinutes(Int64.Parse(Config["AppSettings:Session:Countdown"])), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
             }
             else
             {
+                _timer?.Dispose();
                 await Storage.DeleteAsync("session");
                 Navigator.NavigateTo($"/Login");
             }
 
-        }, null, TimeSpan.FromSeconds(15), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
+        }, null, TimeSpan.FromMinutes(Int64.Parse(Config["AppSettings:Session:Countdown"])), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
 
         // }, null, TimeSpan.FromMinutes(5), Timeout.InfiniteTimeSpan);        
     }
