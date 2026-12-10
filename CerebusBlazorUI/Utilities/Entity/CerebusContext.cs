@@ -17,8 +17,6 @@ public class CerebusContext : DbContext
     public DbSet<USState> USStates { get; set; }
     public DbSet<UserRole> UserRoles { get; set; }
 
-    //public DbSet<Publisher> Publisher { get; set; }
-
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
       //optionsBuilder.UseMySQL(Configuration["ConnectionStrings:"]);

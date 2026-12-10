@@ -8,15 +8,16 @@
 
 <PageTitle>Home</PageTitle>
 
-<h1>Hello, world!</h1>
+<h1>
+    Hello, Welcome to Cerebus
+</h1>
 
-Welcome to your new Fluent Blazor app.
-
-<SessionHandler />
+<SessionHandler @ref="sessionHandler"/>
 
 @code{
     UserSession? sessionData;
     bool isLoaded;
+    private SessionHandler? sessionHandler;
 
     // override async Task SetParametersAsync(ParameterView parameters)
     //{
@@ -35,6 +36,7 @@ Welcome to your new Fluent Blazor app.
 
                 //TODO: make class with callback method to handle (pending) session expiration
                 //timer = new Timer(null, null, 1000 * 60 * 15, -1);
+                sessionHandler?.StartSessionTimer();
             }
             else
             {

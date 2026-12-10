@@ -23,7 +23,9 @@ public static class Encryptor
         string prefix = "C3r3bb3gin";
         string suffix = "C3r3b3nd";
         string paddedPassword = string.Concat(prefix, password, suffix);
-        hashedPassword = Base64Encode(paddedPassword);
+        byte[] hash = SHA256.HashData(Encoding.UTF8.GetBytes(paddedPassword));
+        hashedPassword = Convert.ToBase64String(hash).ToLowerInvariant();
+        //hashedPassword = Base64Encode(paddedPassword);
 
         return hashedPassword;
     }

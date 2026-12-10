@@ -12,14 +12,27 @@
 
     protected override void OnInitialized()
     {
+        // // Create a timer that fires once after 5 seconds
+        // _timer = new Timer(_ =>
+        // {
+        //     //message = $"Timer fired at {DateTime.Now:T}";
+        //     //TODO: Load and Display Session Expiration Dialog Window
+        //     InvokeAsync(StateHasChanged); // Update UI from timer thread
+        //     _timer?.Dispose(); // Ensure it runs only once
+        // }, null, TimeSpan.FromMinutes(5), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
+    }
+
+    public async Task StartSessionTimer()
+    {
         // Create a timer that fires once after 5 seconds
-        _timer = new Timer(_ =>
+        _timer = new Timer(async  _ => 
         {
-            //message = $"Timer fired at {DateTime.Now:T}";
-            //TODO: Load and Display Session Expiration Dialog Window
-            InvokeAsync(StateHasChanged); // Update UI from timer thread
+            await ShowSessionExpirationMessageBoxAsync();
+            await InvokeAsync(StateHasChanged); // Update UI from timer thread
             _timer?.Dispose(); // Ensure it runs only once
-        }, null, TimeSpan.FromMinutes(5), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
+        }, null, TimeSpan.FromSeconds(15), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
+
+        // }, null, TimeSpan.FromMinutes(5), Timeout.InfiniteTimeSpan);        
     }
 
     public async Task ShowSessionExpirationMessageBoxAsync()

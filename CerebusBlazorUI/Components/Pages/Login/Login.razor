@@ -38,9 +38,11 @@
                 <FluentTextField Value="@credentials.Password" ValueChanged="@((string newValue) => OnPasswordChanged(newValue))" Maxlength="16" TextFieldType="TextFieldType.Password" Required="true">
                     <FluentIcon Value="@(new Icons.Regular.Size16.Key())" Slot="start" Color="Color.Neutral" />
                 </FluentTextField>
-                <FluentLabel Typo="Typography.H5" Style="color:red;"></FluentLabel>
+                <br />
+
+                <FluentLabel Typo="Typography.H5" Style="color:red;">@loginMessage</FluentLabel>
                 <hr />
-                <FluentButton Appearance="Appearance.Accent" OnClick="@StartLogin" Disabled=@buttonsDisabled>Login</FluentButton> <FluentButton Disabled=@buttonsDisabled>Clear</FluentButton>
+                <FluentButton Appearance="Appearance.Accent" OnClick="@StartLogin" Disabled=@buttonsDisabled>Login</FluentButton> <FluentButton Disabled=@buttonsDisabled OnClick="@Clear">Clear</FluentButton>
 
             </div>
         </FluentGridItem>
@@ -54,7 +56,7 @@
 @code {
     LoginCredentials credentials = new LoginCredentials();
     bool buttonsDisabled = true; 
-    string loginMessage = "Error!";
+    string loginMessage = "";
     // Style="border-style: solid; border-color: red;"
     HttpContext httpcontext;
     bool isLoaded = false;
@@ -145,6 +147,15 @@
         }
     }
 
+    private async Task Clear()
+    {
+        credentials.Username = string.Empty;
+        credentials.Password = string.Empty;
+        buttonsDisabled = true;
+        loginMessage = string.Empty;
+        StateHasChanged();
+    }
+
     private async Task StartLogin() 
     {
         //string credentials.U = "robert.reed";
@@ -152,9 +163,6 @@
         IDialogReference? dialog;
         DialogResult? messageBoxResult;
 
-        // httpcontext = new HttpContext();
-
-#line default
 
         try
         {
@@ -170,7 +178,7 @@
 
             User user = context.Users
                 .Where(u => u.Username == credentials.Username.Trim() 
-                    //&& u.Password == password
+                    && u.Password == password
                     && u.IsActive)
                 .SingleOrDefault();
 
@@ -183,6 +191,7 @@
                 result.BadUserName = false;
                 result.Time = DateTime.UtcNow;
                 result.UserName = credentials.Username;
+                loginMessage = "Username or Password incorrect";
                 ToastService.ShowError("User not found");
                 return;
             }
