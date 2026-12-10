@@ -1,10 +1,12 @@
 ﻿@using CerebusBlazorUI.Classes.Session
 @using System.Threading
 @inject IDialogService DialogService
+@inject ProtectedSessionStorage Storage
+@inject NavigationManager Navigator
 
 @* Remove comment below to show test button for dialog *@     
-<FluentButton Appearance="Appearance.Accent" BackgroundColor="Green" OnClick="@ShowSessionExpirationMessageBoxAsync">Yes</FluentButton>
-
+@* <FluentButton Appearance="Appearance.Accent" BackgroundColor="Green" OnClick="@ShowSessionExpirationMessageBoxAsync">Yes</FluentButton>
+ *@
  
 @code {
 
@@ -24,18 +26,30 @@
 
     public async Task StartSessionTimer()
     {
+        bool willExtendSession; 
         // Create a timer that fires once after 5 seconds
         _timer = new Timer(async  _ => 
         {
-            await ShowSessionExpirationMessageBoxAsync();
+            willExtendSession = await ShowSessionExpirationMessageBoxAsync();
             await InvokeAsync(StateHasChanged); // Update UI from timer thread
             _timer?.Dispose(); // Ensure it runs only once
+
+            if (willExtendSession)
+            {
+
+            }
+            else
+            {
+                await Storage.DeleteAsync("session");
+                Navigator.NavigateTo($"/Login");
+            }
+
         }, null, TimeSpan.FromSeconds(15), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
 
         // }, null, TimeSpan.FromMinutes(5), Timeout.InfiniteTimeSpan);        
     }
 
-    public async Task ShowSessionExpirationMessageBoxAsync()
+    public async Task<bool> ShowSessionExpirationMessageBoxAsync()
     {
 
         IDialogReference? dialog;
@@ -64,7 +78,18 @@
         dialog = await DialogService.ShowDialogAsync<SessionExpirationDialog>(data, parameters);
 
         DialogResult? result = await dialog.Result;
-        
+
+
+        return !result.Cancelled;
+        // if (result.Cancelled)
+        // {
+
+        // }
+        // else
+        // {
+            
+        // }
+
    //      if (result.Data is not null)
    //      {
    //          SimplePerson? simplePerson = result.Data as SimplePerson;
