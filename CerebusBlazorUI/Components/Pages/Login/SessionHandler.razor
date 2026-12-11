@@ -39,7 +39,7 @@
 
             if (willExtendSession)
             {
-                _timer.Change(TimeSpan.FromMinutes(Int64.Parse(Config["AppSettings:Session:Countdown"])), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
+                _timer.Change(TimeSpan.FromSeconds(Int64.Parse(Config["AppSettings:Session:Countdown"])), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
             }
             else
             {
@@ -48,7 +48,7 @@
                 Navigator.NavigateTo($"/Login");
             }
 
-        }, null, TimeSpan.FromMinutes(Int64.Parse(Config["AppSettings:Session:Countdown"])), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
+        }, null, TimeSpan.FromSeconds(Int64.Parse(Config["AppSettings:Session:Countdown"])), Timeout.InfiniteTimeSpan);        //TODO: Replace with values from appsettings
 
         // }, null, TimeSpan.FromMinutes(5), Timeout.InfiniteTimeSpan);        
     }

@@ -1,25 +1,65 @@
 ﻿@using CerebusBlazorUI.Classes.Session
 @implements IDialogContentComponent<SessionDialogData>
+@implements IDisposable
+@inject ProtectedSessionStorage Storage
+@inject NavigationManager Navigator
+@inject IConfiguration Config
 
 @* <h3>SessionExpirationDialog</h3> *@
 
-<FluentLabel Typo="Typography.Body">The session will expire and you will be logged out in 7 seconds.</FluentLabel>
+<FluentLabel Typo="Typography.Body">The session will expire and you will be logged out in @TimeLeft.</FluentLabel>
 <br />
 <FluentLabel Typo="Typography.Body">Would you like to extend this session?</FluentLabel>
 <br />
-<div>
+@* <div>
     <FluentButton Appearance="Appearance.Accent" style="background-color: #005500; color: white;">Yes</FluentButton>
     <FluentButton Appearance="Appearance.Accent" style="background-color: #FF0000; color: white;">No</FluentButton>
 </div>
-
+ *@
 @code {
     [Parameter]
     public SessionDialogData Content { get; set; } = default!;
 
     [CascadingParameter]
     public FluentDialog? Dialog { get; set; }
-    
-    private Timer? _timer;
 
+    private PeriodicTimer? timer;
+
+    private int timeLeft;
+
+    private string TimeLeft
+    {
+        get
+        {
+            return TimeSpan.FromSeconds(timeLeft).ToString(@"mm\:ss");
+        }
+        set
+        {
+            timeLeft = int.Parse(value);
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        timeLeft = Int32.Parse(Config["AppSettings:Session:Timeout"]);
+        timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+
+        while (timeLeft > 0 && await timer.WaitForNextTickAsync())
+        {
+            timeLeft--;
+            await InvokeAsync(StateHasChanged);
+        }
+
+        if (timeLeft == 0)
+        {
+            await Storage.DeleteAsync("session");
+            Navigator.NavigateTo($"/Login");
+        }
+    }
+
+    void IDisposable.Dispose()
+    {
+        timer?.Dispose();
+    }
 
 }
